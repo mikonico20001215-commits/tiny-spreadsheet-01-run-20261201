@@ -58,7 +58,7 @@ if(s=='YEAR'||s=='MONTH'||s=='DAY'){let q=u(a[0]);if(q<61||q>2958465)throw e(n0)
 throw e('#NAME?')}
 for(let id of fs.readdirSync(I)){y=[];F=[];Q=[];let o=[];
 for(let line of fs.readFileSync(I+'/'+id+'/workbook.txt','utf8').split('\n').filter(x=>x)){let[ref,s]=line.split('\t');let k=q(ref);
-if(s[0]=='='){D=s.slice(1).match(/"((?:""|[^"])*)"|[\w$.]+|<>|<=|>=|[=<>+\-*\/\^&%(),:]/g)||[];C=0;F[k]=X(0);o.push([ref,k])}
+if(s[0]=='='){D=s.slice(1).match(/"((?:""|[^"])*)"|[\w$.]+|<>|<=|>=|[=<>+\-*\/^&%(),:]/g)||[];C=0;F[k]=X(0);o.push([ref,k])}
 else y[k]=s[0]=="'"?s.slice(1):{TRUE:true,FALSE:false}[s]??(/^-?\d+(\.\d+)?$/.test(s)?+s:s)}
 for(let q of o)if(O(q[1]))Q[q[1]]=1;
 let out='';for(let[ref,k]of o){let w;try{w=v(k)}catch(z2){w=z2}out+=ref+'\t'+(w===null?'0':typeof w=='number'?w+'':typeof w=='string'?JSON.stringify(w):typeof w=='boolean'?w?'TRUE':'FALSE':w.e)+'\n'}
